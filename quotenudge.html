@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuoteNudge – Friendly follow-ups for home-service pros</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fbf6ee;--card:#fffdf8;--ink:#2b2620;--mute:#6d6458;--line:#e8dfd0;--green:#2f5d46;--greenink:#fffdf8;--clay:#c8643c;--soft:#f1e7d6;--hdr:#fbf6ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1714;--card:#231f1b;--ink:#f3ece1;--mute:#a69b8c;--line:#37302a;--green:#7fc19b;--greenink:#14201a;--clay:#e48a63;--soft:#2c261f;--hdr:#1a1714}}
+:root[data-theme="dark"]{--bg:#1a1714;--card:#231f1b;--ink:#f3ece1;--mute:#a69b8c;--line:#37302a;--green:#7fc19b;--greenink:#14201a;--clay:#e48a63;--soft:#2c261f;--hdr:#1a1714}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:10}
+.serif,h1,h2,h3,.brand{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--hdr);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--clay)}.wm{font-style:normal}
+nav{display:flex;gap:4px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:99px}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--soft);color:var(--green)}
+nav a.cta{background:var(--green);color:var(--greenink)}
+main{max-width:980px;margin:0 auto;padding:52px 22px 72px}
+[hidden]{display:none!important}
+h1{font-size:clamp(32px,6.4vw,54px);line-height:1.1;margin:10px 0 14px;letter-spacing:-.5px}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px}.mute{color:var(--mute)}
+.pill{display:inline-block;background:var(--soft);color:var(--green);font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding:0 0 40px;margin-bottom:56px;min-height:calc(100vh - 110px);min-height:calc(100svh - 110px)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.lead{font-size:19px;color:var(--mute);max-width:520px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;background:var(--green);color:var(--greenink);border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--green);border:2px solid var(--green);padding:11px 20px}
+.btn.sm{padding:6px 12px;font-size:14px;background:var(--soft);color:var(--green)}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(60,40,10,.08)}
+.bub{max-width:88%;padding:10px 13px;border-radius:16px;margin:8px 0;font-size:15px;line-height:1.45}
+.bub.me{background:var(--green);color:var(--greenink);margin-left:auto;border-bottom-right-radius:4px}
+.bub.them{background:var(--soft);border-bottom-left-radius:4px}
+.cap{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card,section.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.band{background:var(--soft);border-radius:20px;padding:26px;margin-top:34px;text-align:center}
+section.box{margin-top:20px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.big{font-family:Georgia,serif;font-size:36px;font-weight:700;color:var(--green)}
+.msg{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--bg)}
+.msg b{font-size:13px;color:var(--clay);display:block;margin-bottom:4px}
+.msg div{white-space:pre-wrap;margin-bottom:8px}
+.narrow{max-width:620px;margin:0 auto}.tabs{display:flex;gap:8px;margin:22px 0 4px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;cursor:pointer}.tab.on{background:var(--green);color:var(--greenink);border-color:var(--green)}.cards{margin-top:24px;gap:36px}.cards .card{background:none;border:0;padding:0}
+footer{max-width:980px;margin:0 auto;padding:18px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#home" aria-label="QuoteNudge home">
+<svg width="34" height="34" viewBox="0 0 44 46" aria-hidden="true"><path d="M3 20 22 4l19 16v16a4 4 0 0 1-4 4H19l-9 6v-6H7a4 4 0 0 1-4-4Z" fill="#2f5d46"/><path d="M13 24.5l6 6 12-12.5" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="9" r="4" fill="#c8643c"/></svg>
+<i class="wm">Quote<span>Nudge</span></i></a>
+<nav>
+<a href="#home" data-p="home">Home</a>
+<a href="#try" data-p="try">Try it out</a>
+<a href="#join" data-p="join" class="cta">Join early access</a>
+</nav></div></header>
+
+<main>
+<div id="p-home">
+<div class="hero"><div>
+<span class="pill">Made for Seattle-area contractors</span>
+<h1>Good work gets lost in the silence after the quote.</h1>
+<p class="lead">You drive out, measure, and write up a fair price. Then the customer goes quiet. QuoteNudge sends the friendly follow-ups you never have time for, so more quotes turn into jobs.</p>
+<div class="row"><a class="btn" href="#try">Try it out</a><a class="btn alt" href="#join">Join early access</a></div>
+</div>
+<div class="phone" aria-hidden="true">
+<div class="bub me">Hi Sarah, it’s Mike from Rainier Roofing. Just sent your roof quote. Want me to hold a spot on the schedule?</div>
+
+<div class="bub them">Sorry for the delay! Can you start in two weeks?</div>
+<p class="cap">Follow-ups stop the moment the customer replies.</p>
+</div></div>
+
+<h2 class="serif" style="margin-top:0;padding-top:24px;border-top:1px solid var(--line)">How it works</h2>
+<div class="cards">
+<div class="card"><div class="num">1</div><h3>Send your quote</h3><p class="mute">Write it however you do today. Forward or text a copy to QuoteNudge.</p></div>
+<div class="card"><div class="num">2</div><h3>We follow up</h3><p class="mute">Short, polite texts go out on days 1, 3, 7 and 14, written in your voice.</p></div>
+<div class="card"><div class="num">3</div><h3>You win the job</h3><p class="mute">The moment they reply, we stop and hand it back to you.</p></div>
+</div>
+</div>
+
+<div id="p-try" hidden>
+<h1 style="font-size:clamp(28px,5vw,42px)">Try it out</h1>
+<p class="lead">Two free tools. No signup needed.</p>
+<div class="tabs"><button class="tab on" data-t="calc">Cost calculator</button><button class="tab" data-t="msgs">Follow-up texts</button></div>
+<section class="box" id="t-calc"><h2 class="serif">What are quiet quotes costing you?</h2>
+<p class="mute">Use your own numbers. The win-back rate is a guess you control, not a promise.</p>
+<div class="grid">
+<div><label for="q">Quotes sent per month</label><input id="q" type="number" min="1" value="20"></div>
+<div><label for="j">Average job ($)</label><input id="j" type="number" min="1" value="4000"></div>
+<div><label for="c">Quotes you win today (%)</label><input id="c" type="number" min="0" max="100" value="30"></div>
+<div><label for="r">Unsold quotes a follow-up could win back (%)</label><input id="r" type="number" min="0" max="100" value="10"></div>
+</div>
+<p style="margin:16px 0 4px">Extra revenue per month: <span class="big" id="out">$0</span></p>
+<p class="mute" id="out2"></p></section>
+<section class="box" id="t-msgs" hidden><h2 class="serif">Your 4-message follow-up sequence</h2>
+<p class="mute">Fill in one quote, copy the texts, and send them on day 1, 3, 7 and 14.</p>
+<div class="grid">
+<div><label for="me">Your first name</label><input id="me" value="Mike"></div>
+<div><label for="co">Business name</label><input id="co" value="Rainier Roofing"></div>
+<div><label for="cu">Customer first name</label><input id="cu" value="Sarah"></div>
+<div><label for="jb">Job</label><input id="jb" value="roof replacement"></div>
+<div><label for="pr">Quote amount ($)</label><input id="pr" type="number" value="9800"></div>
+</div>
+<div id="msgs"></div></section>
+<p class="mute" style="margin-top:26px">Want this to happen automatically? <a href="#join" style="color:var(--green);font-weight:700">Join early access</a></p>
+</div>
+
+<div id="p-join" hidden><div class="narrow">
+<h1 style="font-size:clamp(28px,5vw,42px)">Join early access</h1>
+<p class="lead">Tell us a little about your business. We’ll email you back personally.</p>
+<section class="box">
+<label for="jn">Your name</label><input id="jn" placeholder="Mike Johnson">
+<label for="jt">Your trade</label>
+<select id="jt"><option>Roofing</option><option>Painting</option><option>Landscaping</option><option>Fencing or decks</option><option>Plumbing or HVAC</option><option>Cleaning or pressure washing</option><option>Other</option></select>
+<label for="jq">Quotes you send per month</label><input id="jq" type="number" min="1" placeholder="20">
+<label for="jc">City or neighborhood</label><input id="jc" placeholder="Ballard, Bellevue, Tacoma…">
+<div class="row"><a class="btn" id="mail" href="#join">Email us to join</a></div>
+<p class="mute" style="margin-top:14px;font-size:15px">This opens your email app with your answers filled in. Early users get 60 days free, and we’ll never share your details.</p>
+</section></div></div>
+</main>
+<footer>© QuoteNudge · A small project from the Seattle area · Early access, not yet a finished product.</footer>
+
+<script>
+(function(){
+var EMAIL='YOUR-EMAIL@example.com';
+var $=function(i){return document.getElementById(i)};
+var pages=['home','try','join'];
+function route(){
+  var h=(location.hash||'').replace('#','');if(pages.indexOf(h)<0)h='home';
+  pages.forEach(function(p){$('p-'+p).hidden=(p!==h)});
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-p')===h&&!a.classList.contains('cta'))});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+function calc(){
+  var q=+$('q').value||0,j=+$('j').value||0,c=(+$('c').value||0)/100,r=(+$('r').value||0)/100;
+  var un=q*(1-c),jobs=un*r;
+  $('out').textContent=money(jobs*j);
+  $('out2').textContent='About '+jobs.toFixed(1)+' extra jobs a month, out of roughly '+Math.round(un)+' quotes that go unsold today.';
+}
+function copy(t,b){
+  function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(x)}
+  try{navigator.clipboard.writeText(t).catch(fb)}catch(e){fb()}
+  b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500);
+}
+function build(){
+  var me=$('me').value||'me',co=$('co').value||'our team',cu=$('cu').value||'there',jb=$('jb').value||'job',pr=$('pr').value;
+  var amt=pr?' ($'+Number(pr).toLocaleString('en-US')+')':'';
+  var L=[['Day 1','Hi '+cu+', it’s '+me+' from '+co+'. I just sent over your quote for the '+jb+amt+'. Happy to answer any questions. Want me to hold a spot on the schedule?'],
+  ['Day 3','Hi '+cu+', checking in on the '+jb+' quote. If anything was unclear, or you’d like a different option, tell me and I’ll rework it today.'],
+  ['Day 7','Hi '+cu+', it’s '+me+' again. I’m booking '+jb+' jobs for the coming weeks and can hold a slot for you. Still interested, or should I close out the quote?'],
+  ['Day 14','Hi '+cu+', last note from me on the '+jb+' quote. If the timing isn’t right, no problem. Just reply and I’ll check back in a few months. Thanks for considering '+co+'.']];
+  var box=$('msgs');box.textContent='';
+  L.forEach(function(m){
+    var d=document.createElement('div');d.className='msg';
+    var b=document.createElement('b');b.textContent=m[0];
+    var t=document.createElement('div');t.textContent=m[1];
+    var k=document.createElement('button');k.className='btn sm';k.textContent='Copy';
+    k.addEventListener('click',function(){copy(m[1],k)});
+    d.appendChild(b);d.appendChild(t);d.appendChild(k);box.appendChild(d);
+  });
+}
+function mail(){
+  var body='Name: '+$('jn').value+'\nTrade: '+$('jt').value+'\nQuotes per month: '+$('jq').value+'\nCity: '+$('jc').value;
+  $('mail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('QuoteNudge early access')+'&body='+encodeURIComponent(body);
+}
+['q','j','c','r'].forEach(function(i){$(i).addEventListener('input',calc)});
+['me','co','cu','jb','pr'].forEach(function(i){$(i).addEventListener('input',build)});
+['jn','jt','jq','jc'].forEach(function(i){$(i).addEventListener('input',mail)});
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){var n=t.getAttribute('data-t');document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t)});$('t-calc').hidden=(n!=='calc');$('t-msgs').hidden=(n!=='msgs')})});
+calc();build();mail();
+})();
+</script>
+</body>
+</html>
